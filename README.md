@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NepTrip
+
+NepTrip is an editorial-style Nepal travel planner built for foreign tourists.  
+It helps travelers discover destinations, choose the right season, estimate costs, and generate a practical multi-stop itinerary using rule-based logic.
+
+## Highlights
+
+- Curated destination library with 8 Nepal regions and routes
+- Destination explorer with filters by region and activity type
+- Dynamic destination detail pages (`/destinations/[slug]`)
+- Interactive season calendar (month-by-month regional guidance)
+- Regional cost estimator with live exchange rates and fallback rates
+- Rule-based itinerary builder (1-3 destinations, 7/10/14/21 days, budget tier)
+- Fully responsive UI with a premium Nepal-specific visual direction
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- React 19 + TypeScript
+- Tailwind CSS v4
+- shadcn/ui style components (with Base UI primitives)
+- `next/font/google` for typography (`Playfair Display` + `DM Sans`)
+
+## Design System
+
+- **Background:** `#FAF8F4`
+- **Primary:** `#1B4332`
+- **Accent:** `#D4A843`
+- **Muted text:** `#6B6560`
+- Semantic Tailwind tokens are used across the app (`bg-background`, `text-foreground`, `bg-card`, `text-muted-foreground`, etc.) for consistency and easier theming.
+
+## Project Structure
+
+```text
+src/
+  app/
+    page.tsx
+    destinations/
+      page.tsx
+      [slug]/page.tsx
+    plan/page.tsx
+    seasons/page.tsx
+    cost/page.tsx
+  components/
+    Navbar.tsx
+    Footer.tsx
+    DestinationCard.tsx
+    DestinationsExplorer.tsx
+    ItineraryBuilder.tsx
+    SeasonCalendar.tsx
+    RegionMap.tsx
+    CostEstimator.tsx
+    ui/
+  data/
+    destinations.ts
+    seasons.ts
+    costs.ts
+  types/
+    index.ts
+```
 
 ## Getting Started
 
-First, run the development server:
+### 1) Install dependencies
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2) Start the development server
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+## Available Scripts
 
-To learn more about Next.js, take a look at the following resources:
+- `pnpm dev` - Start local development server
+- `pnpm lint` - Run ESLint
+- `pnpm build` - Create production build
+- `pnpm start` - Run production server
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Core Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/` - Homepage
+- `/destinations` - Full destination explorer
+- `/destinations/[slug]` - Destination detail page
+- `/plan` - Itinerary builder
+- `/seasons` - Season calendar + region map
+- `/cost` - Cost estimator
 
-## Deploy on Vercel
+## Data Model Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- All travel content is static TypeScript data (no database in MVP).
+- Destination records include:
+  - best months
+  - difficulty
+  - activities/tags
+  - permits
+  - travel logistics
+  - per-tier daily costs
+- Itinerary generation is deterministic and rule-based (no external AI API).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Currency Conversion Behavior
+
+`CostEstimator` fetches rates from:
+
+- `https://api.exchangerate-api.com/v4/latest/USD`
+
+Supported currencies:
+
+- USD (default), GBP, EUR, AUD, INR
+
+If API fetch fails, the app automatically falls back to predefined approximate rates and labels the result clearly.
+
+## MVP Scope
+
+This version intentionally excludes:
+
+- authentication
+- bookings/payments
+- database persistence
+- external image hosting
+- external map libraries
+
+## Roadmap Ideas
+
+- Saved itineraries (local storage + optional auth later)
+- More granular trekking difficulty and altitude warnings
+- Transport planner between selected destinations
+- Packing suggestions by season and region
+- Permit fee calculator per itinerary
