@@ -25,6 +25,26 @@ export const destinations: Destination[] = [
     costPerDayUSD: { budget: 35, midrange: 85, luxury: 180 },
     gettingThere:
       "Arrive via Tribhuvan International Airport; most heritage sites are 20-45 minutes apart by taxi.",
+    beforeYouGo: [
+      "Most heritage sites are within 45 minutes by taxi from Thamel or Patan.",
+      "Carry small cash notes for entry tickets, local snacks, and short taxi rides.",
+      "Dress modestly in temples and always remove shoes where requested.",
+      "ATMs are plentiful around Thamel, Lazimpat, and Patan but carry backup cash.",
+      "Air quality can be dusty in winter and spring, so bring a light mask.",
+    ],
+    commonMistakes: [
+      "Trying to see all three Durbar Squares in a single rushed day.",
+      "Visiting Boudhanath only midday and missing the evening kora atmosphere.",
+      "Skipping local guides at heritage sites and missing historical context.",
+      "Not budgeting for monument entry fees and camera fees.",
+    ],
+    gettingAround:
+      "Kathmandu Valley is easiest by ride-hailing apps and metered taxis, with most intra-city rides around NPR 400-1200 depending on traffic. For full-day heritage loops, hiring a driver is practical and saves negotiation time. A licensed cultural guide is highly recommended for temples and palace complexes.",
+    whereToStay: {
+      budget: "Thamel guesthouses like Alobar1000-style stays offer walkable access and social atmosphere.",
+      midRange: "Patan boutique hotels near Durbar Square balance quiet streets with heritage charm.",
+      luxury: "Dwarika's Hotel area properties provide premium service with strong design and dining.",
+    },
     imageColor: "#D8C9B8",
   },
   {
@@ -51,6 +71,26 @@ export const destinations: Destination[] = [
     costPerDayUSD: { budget: 32, midrange: 78, luxury: 170 },
     gettingThere:
       "Reach by 25-minute flight from Kathmandu or 6-8 hour tourist bus on the Prithvi Highway.",
+    beforeYouGo: [
+      "Book Sarangkot sunrise transport the night before during peak season.",
+      "Mornings are clearest for mountain views, with haze increasing by afternoon.",
+      "Adventure activities are weather-dependent; keep one flexible buffer day.",
+      "Lakeside is easy to walk, but cash helps for small boat operators.",
+      "Carry a light layer for early viewpoints even in warmer months.",
+    ],
+    commonMistakes: [
+      "Scheduling paragliding on departure day without a weather backup.",
+      "Assuming all lake boats include life jackets and return times.",
+      "Skipping sunrise viewpoints and missing Pokhara's best mountain panorama.",
+      "Overpacking the day with caves, falls, and pagodas without transit time.",
+    ],
+    gettingAround:
+      "Pokhara Lakeside is walkable, while taxis and app rides cover farther sites like Sarangkot, Davis Falls, and World Peace Pagoda. Typical short city rides cost around NPR 300-800. For day circuits, hiring a private car with driver is comfortable and efficient.",
+    whereToStay: {
+      budget: "North Lakeside hostels and family lodges are affordable and close to cafes.",
+      midRange: "Central Lakeside hotels near Hallan Chowk provide easy access to restaurants and the lake.",
+      luxury: "Premium lakefront resorts around Phewa offer mountain-facing rooms and curated activities.",
+    },
     imageColor: "#C6B79E",
   },
   {
@@ -77,6 +117,26 @@ export const destinations: Destination[] = [
     costPerDayUSD: { budget: 42, midrange: 95, luxury: 190 },
     gettingThere:
       "Usually starts with a drive to Besisahar or Chame from Kathmandu/Pokhara; ends near Jomsom or Tatopani.",
+    beforeYouGo: [
+      "Secure TIMS and ACAP permits before heading to the trail.",
+      "Add acclimatization nights in Manang before crossing Thorong La.",
+      "Bring layered clothing for wide temperature swings across elevations.",
+      "Carry cash since ATMs are scarce or unreliable above lower villages.",
+      "Check pass conditions locally after snowfall before committing to crossing.",
+    ],
+    commonMistakes: [
+      "Rushing ascent from Chame to Manang without proper acclimatization.",
+      "Underestimating wind and cold on Thorong La pass day.",
+      "Starting too late on pass crossing and getting caught in afternoon weather.",
+      "Forgetting to budget extra for jeep alternatives if weather shifts.",
+    ],
+    gettingAround:
+      "The circuit is primarily on foot between teahouse villages, with jeep access possible on selected sections in lower and upper valleys. Shared jeeps are common but schedules vary and roads can be rough. Most trekkers use local guides or porter-guides for safety and logistics.",
+    whereToStay: {
+      budget: "Basic teahouses in Chame and Pisang offer simple beds and hearty dal bhat.",
+      midRange: "Well-reviewed lodges in Manang and Muktinath provide warmer rooms and better menus.",
+      luxury: "Premium comfort is limited; the best option is higher-end lodges with private rooms where available.",
+    },
     imageColor: "#BFAA8C",
   },
   {
@@ -103,6 +163,26 @@ export const destinations: Destination[] = [
     costPerDayUSD: { budget: 48, midrange: 115, luxury: 240 },
     gettingThere:
       "Fly Kathmandu or Ramechhap to Lukla, then trek village-to-village with acclimatization stops.",
+    beforeYouGo: [
+      "Book Lukla flights at least 6 weeks ahead in peak spring and autumn.",
+      "Weather can cancel flights, so keep 2 buffer days on each end.",
+      "Carry travel insurance that explicitly covers helicopter evacuation above 4,000m.",
+      "Include acclimatization days in Namche and Dingboche in your plan.",
+      "Pack warm layers and a sleeping bag rated for sub-zero nights.",
+    ],
+    commonMistakes: [
+      "Skipping acclimatization days to save time.",
+      "Not getting travel insurance with helicopter evacuation cover.",
+      "Starting each day too quickly and hiking faster than your breathing rhythm.",
+      "Flying out immediately after trek completion with no weather buffer.",
+    ],
+    gettingAround:
+      "Travel begins with a mountain flight to Lukla, followed by day-by-day trekking between villages like Namche, Tengboche, and Gorakshep. Pack animals and porters handle logistics on foot trails only. Hiring a licensed guide is strongly advised for pace management, acclimatization decisions, and contingency planning.",
+    whereToStay: {
+      budget: "Standard teahouses in Phakding and Namche are functional and social.",
+      midRange: "Comfort lodges in Namche and Dingboche offer warmer dining halls and private rooms.",
+      luxury: "Yeti Mountain Home properties on lower sections provide the best premium comfort in Khumbu.",
+    },
     imageColor: "#A9967C",
   },
   {
@@ -129,6 +209,26 @@ export const destinations: Destination[] = [
     costPerDayUSD: { budget: 38, midrange: 92, luxury: 185 },
     gettingThere:
       "Take a 5-6 hour tourist bus from Kathmandu or Pokhara to Sauraha, the main park gateway.",
+    beforeYouGo: [
+      "Visit between October and March for better wildlife visibility and cooler weather.",
+      "Choose lodges with licensed naturalist guides for safer jungle activities.",
+      "Pack neutral-colored clothing and sun protection for safari drives.",
+      "Carry insect repellent and long sleeves for dawn/dusk outings.",
+      "Confirm if your package includes park fees, canoe, and jeep permits.",
+    ],
+    commonMistakes: [
+      "Expecting guaranteed tiger sightings on short stays.",
+      "Booking the cheapest safari without checking guide credentials.",
+      "Skipping early morning drives when wildlife activity is strongest.",
+      "Not verifying transport times back to Kathmandu or Pokhara.",
+    ],
+    gettingAround:
+      "Most visitors base in Sauraha and move by lodge jeeps, canoes, and guided walking routes inside buffer zones. Distances within town are short and often covered by bicycle or auto-rickshaw. Safari logistics are usually easiest when arranged directly through a reputable lodge package.",
+    whereToStay: {
+      budget: "Simple river-edge guesthouses in Sauraha work well for short wildlife trips.",
+      midRange: "Established safari lodges with in-house guides offer better organization and comfort.",
+      luxury: "High-end jungle resorts in Meghauli provide premium rooms and curated wildlife programs.",
+    },
     imageColor: "#C4A67D",
   },
   {
@@ -155,6 +255,26 @@ export const destinations: Destination[] = [
     costPerDayUSD: { budget: 65, midrange: 145, luxury: 280 },
     gettingThere:
       "Fly or drive to Jomsom via Pokhara, then continue by jeep or trek with a licensed guide.",
+    beforeYouGo: [
+      "Upper Mustang requires a licensed guide and restricted area permit.",
+      "Plan at least 10 days because permit cost is fixed for the first 10 days.",
+      "Carry enough cash in NPR and USD for permits and remote area expenses.",
+      "Wind picks up after noon, so start driving or trekking early.",
+      "May to September is ideal due to rain-shadow conditions.",
+    ],
+    commonMistakes: [
+      "Underestimating permit and transport costs compared with other treks.",
+      "Trying to self-navigate where guide requirements are mandatory.",
+      "Skipping acclimatization while driving rapidly to higher villages.",
+      "Packing for monsoon rain instead of high-desert sun and wind.",
+    ],
+    gettingAround:
+      "Transport combines flights or long road journeys to Jomsom, then jeep tracks and trekking segments through Kagbeni, Ghami, and Lo Manthang. Road conditions can be rough and dusty, especially in windier afternoons. A registered guide and organized jeep support are standard for most travelers.",
+    whereToStay: {
+      budget: "Basic family lodges in Kagbeni and Charang provide simple rooms and home-style meals.",
+      midRange: "Comfortable local lodges in Lo Manthang offer private rooms and better insulation.",
+      luxury: "True luxury is limited; best available options are curated boutique stays with private jeep logistics.",
+    },
     imageColor: "#B8946F",
   },
   {
@@ -181,6 +301,26 @@ export const destinations: Destination[] = [
     costPerDayUSD: { budget: 40, midrange: 90, luxury: 175 },
     gettingThere:
       "Drive 7-8 hours from Kathmandu to Syabrubesi, the trailhead for most Langtang itineraries.",
+    beforeYouGo: [
+      "Secure TIMS and Langtang National Park permits before departure.",
+      "Roads to Syabrubesi can be slow; keep arrival day flexible.",
+      "Acclimatize at Kyanjin before side hikes to higher viewpoints.",
+      "Carry cash for all trail expenses, as card payments are uncommon.",
+      "Pack layered clothing; mornings and nights are significantly colder.",
+    ],
+    commonMistakes: [
+      "Skipping side hikes around Kyanjin and missing the best views.",
+      "Underestimating the rough road transfer to trailhead.",
+      "Ascending too fast between Lama Hotel and Langtang village.",
+      "Ignoring weather updates before high viewpoint days.",
+    ],
+    gettingAround:
+      "Access is by road to Syabrubesi, followed by village-to-village trekking on established trails. Teahouses are spaced for manageable daily stages with limited motor access beyond the trailhead. Local guide support is useful for route pacing and cultural context in Tamang settlements.",
+    whereToStay: {
+      budget: "Basic teahouses in Lama Hotel and Langtang village suit budget trekkers well.",
+      midRange: "Kyanjin lodges with private rooms and better bedding offer stronger comfort.",
+      luxury: "Luxury options are limited; premium experience comes from best-available lodges plus porter-guide support.",
+    },
     imageColor: "#C2AD93",
   },
   {
@@ -207,6 +347,26 @@ export const destinations: Destination[] = [
     costPerDayUSD: { budget: 30, midrange: 75, luxury: 150 },
     gettingThere:
       "Stop between Kathmandu and Pokhara; drive to Dumre and continue uphill by road to Bandipur.",
+    beforeYouGo: [
+      "Bandipur old town is largely vehicle-free, so pack light for short walks.",
+      "Sunrise and sunset from Tundikhel are weather-dependent; keep flexible timing.",
+      "Weekdays are quieter and better for photography in the bazaar lanes.",
+      "Evenings can be cool on the ridge; carry a light jacket year-round.",
+      "Many heritage homes are now boutique stays, so book ahead in peak season.",
+    ],
+    commonMistakes: [
+      "Treating Bandipur as a quick lunch stop and missing overnight atmosphere.",
+      "Arriving late and missing both ridge viewpoints in good light.",
+      "Not confirming onward transport schedules to Kathmandu or Pokhara.",
+      "Assuming all hotels are inside the pedestrian heritage core.",
+    ],
+    gettingAround:
+      "Bandipur is best explored on foot through its stone-paved heritage streets, with most landmarks within easy walking distance. Local taxis are available for nearby cave entrances and highway transfers. For photography-focused visits, a local guide helps uncover hidden courtyards and historic houses.",
+    whereToStay: {
+      budget: "Family-run guesthouses near the bazaar provide simple rooms and mountain-facing terraces.",
+      midRange: "Restored Newari inns on the main street offer character plus modern amenities.",
+      luxury: "Boutique heritage hotels in renovated mansions provide premium rooms and curated dining.",
+    },
     imageColor: "#D1B08A",
   },
 ];

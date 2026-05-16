@@ -25,7 +25,7 @@ export function CostEstimator() {
   useEffect(() => {
     const fetchRates = async () => {
       try {
-        const response = await fetch("https://api.exchangerate-api.com/v4/latest/USD");
+        const response = await fetch("/api/rates");
         if (!response.ok) throw new Error("Rate fetch failed.");
         const data = (await response.json()) as { rates: Partial<Record<CurrencyCode, number>> };
         const merged: Record<CurrencyCode, number> = {

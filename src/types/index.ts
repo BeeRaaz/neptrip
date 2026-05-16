@@ -24,6 +24,14 @@ export interface Destination {
   estimatedDaysMax: number;
   costPerDayUSD: CostTier;
   gettingThere: string;
+  beforeYouGo: string[];
+  commonMistakes: string[];
+  gettingAround: string;
+  whereToStay: {
+    budget: string;
+    midRange: string;
+    luxury: string;
+  };
   imageColor: string;
 }
 

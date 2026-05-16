@@ -5,8 +5,27 @@ import { Section } from "@/components/Section";
 import { DestinationsExplorer } from "@/components/DestinationsExplorer";
 
 export const metadata: Metadata = {
-  title: "Destinations",
+  title: "Destinations | NepTrip",
   description: "Browse Nepal destinations by region and travel style including trekking, wildlife, culture, and adventure.",
+  openGraph: {
+    title: "Destinations — Nepal Travel Guide | NepTrip",
+    description: "Browse Nepal destinations by region and travel style including trekking, wildlife, culture, and adventure.",
+    type: "article",
+    url: "https://neptrip.vercel.app/destinations",
+    images: [
+      {
+        url: "https://neptrip.vercel.app/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "NepTrip Destinations",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Destinations — Nepal Travel Guide | NepTrip",
+    description: "Browse Nepal destinations by region and travel style including trekking, wildlife, culture, and adventure.",
+  },
 };
 
 export default function DestinationsPage() {

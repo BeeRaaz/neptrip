@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import { destinations } from "@/data/destinations";
 import type { BudgetTier, Destination, Itinerary, ItineraryDay } from "@/types";
@@ -16,6 +17,34 @@ const budgetLabels: Record<BudgetTier, string> = {
   midrange: "Mid-range $50-120/day",
   luxury: "Luxury $120+/day",
 };
+
+interface SharedPlanPayload {
+  slugs: string[];
+  duration: number;
+  budget: BudgetTier;
+}
+
+function parseSharedPlan(encodedState: string | null): SharedPlanPayload | null {
+  if (!encodedState) return null;
+
+  try {
+    const decoded = atob(encodedState);
+    const payload = JSON.parse(decoded) as SharedPlanPayload;
+    const budgetValid = payload.budget === "budget" || payload.budget === "midrange" || payload.budget === "luxury";
+    const durationValid = durationOptions.includes(payload.duration);
+    const matchedDestinations = destinations.filter((destination) => payload.slugs.includes(destination.slug)).slice(0, 3);
+    if (!budgetValid || !durationValid || matchedDestinations.length === 0) {
+      return null;
+    }
+    return {
+      slugs: matchedDestinations.map((destination) => destination.slug),
+      duration: payload.duration,
+      budget: payload.budget,
+    };
+  } catch {
+    return null;
+  }
+}
 
 function buildItinerary(selected: Destination[], durationDays: number, budgetTier: BudgetTier): Itinerary {
   const mins = selected.map((d) => d.estimatedDaysMin);
@@ -67,10 +96,17 @@ function buildItinerary(selected: Destination[], durationDays: number, budgetTie
 }
 
 export function ItineraryBuilder() {
-  const [step, setStep] = useState(1);
-  const [selectedIds, setSelectedIds] = useState<number[]>([]);
-  const [durationDays, setDurationDays] = useState<number>(10);
-  const [budgetTier, setBudgetTier] = useState<BudgetTier>("midrange");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const sharedPlan = useMemo(() => parseSharedPlan(searchParams.get("s")), [searchParams]);
+  const [step, setStep] = useState<number>(sharedPlan ? 4 : 1);
+  const [selectedIds, setSelectedIds] = useState<number[]>(
+    sharedPlan
+      ? destinations.filter((destination) => sharedPlan.slugs.includes(destination.slug)).map((destination) => destination.id)
+      : [],
+  );
+  const [durationDays, setDurationDays] = useState<number>(sharedPlan?.duration ?? 10);
+  const [budgetTier, setBudgetTier] = useState<BudgetTier>(sharedPlan?.budget ?? "midrange");
 
   const selectedDestinations = useMemo(
     () => destinations.filter((destination) => selectedIds.includes(destination.id)),
@@ -99,15 +135,31 @@ export function ItineraryBuilder() {
 
   const copyItinerary = async () => {
     if (!itinerary) return;
-    const text = itinerary.days
-      .map(
-        (day) =>
-          `Day ${day.day}: ${day.destinationName} - ${day.activity} | ${day.overnight} | USD ${day.estimatedCostUSD}`,
-      )
-      .join("\n");
+    const destinationNames = itinerary.destinations.map((destination) => destination.name).join(", ");
+    const dayLines = itinerary.days.map((day) => `Day ${day.day}: ${day.destinationName} — ${day.activity}`).join("\n");
+
     await navigator.clipboard.writeText(
-      `NepTrip Itinerary\nDuration: ${itinerary.durationDays} days\nBudget: ${budgetLabels[itinerary.budgetTier]}\n\n${text}\n\nTotal: USD ${itinerary.totalEstimatedCostUSD}`,
+      `My Nepal Itinerary — NepTrip
+${destinationNames} | ${itinerary.durationDays} days | ${budgetLabels[itinerary.budgetTier]}
+
+${dayLines}
+
+Total estimated cost: USD ${itinerary.totalEstimatedCostUSD}
+Plan your Nepal trip at neptrip.vercel.app`,
     );
+  };
+
+  const sharePlan = async () => {
+    if (!itinerary) return;
+    const payload: SharedPlanPayload = {
+      slugs: itinerary.destinations.map((destination) => destination.slug),
+      duration: itinerary.durationDays,
+      budget: itinerary.budgetTier,
+    };
+    const encoded = btoa(JSON.stringify(payload));
+    const shareUrl = `https://neptrip.vercel.app/plan?s=${encoded}`;
+    router.push(`/plan?s=${encoded}`);
+    await navigator.clipboard.writeText(shareUrl);
   };
 
   return (
@@ -235,6 +287,9 @@ export function ItineraryBuilder() {
                 </Button>
                 <Button className="bg-primary text-primary-foreground hover:bg-primary/90" onClick={copyItinerary}>
                   Copy Itinerary
+                </Button>
+                <Button variant="outline" onClick={sharePlan}>
+                  Share this plan
                 </Button>
               </div>
             </div>

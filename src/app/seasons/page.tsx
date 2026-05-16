@@ -6,8 +6,27 @@ import { Section } from "@/components/Section";
 import { SeasonCalendar } from "@/components/SeasonCalendar";
 
 export const metadata: Metadata = {
-  title: "Best Season",
+  title: "Best Season | NepTrip",
   description: "See when to visit Nepal by month and region with practical climate-aware guidance.",
+  openGraph: {
+    title: "Best Season — Nepal Travel Guide | NepTrip",
+    description: "See when to visit Nepal by month and region with practical climate-aware guidance.",
+    type: "article",
+    url: "https://neptrip.vercel.app/seasons",
+    images: [
+      {
+        url: "https://neptrip.vercel.app/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "NepTrip Best Season Guide",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Best Season — Nepal Travel Guide | NepTrip",
+    description: "See when to visit Nepal by month and region with practical climate-aware guidance.",
+  },
 };
 
 export default function SeasonsPage() {
